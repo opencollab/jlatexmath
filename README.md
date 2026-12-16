@@ -1,5 +1,6 @@
 <img src="docs/images/Logo.png"/>
 
+[![CI](https://github.com/opencollab/jlatexmath/actions/workflows/ci.yml/badge.svg)](https://github.com/opencollab/jlatexmath/actions/workflows/ci.yml)<br/>
 [![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.scilab.forge/jlatexmath/badge.svg?style=flat)](https://maven-badges.herokuapp.com/maven-central/org.scilab.forge/jlatexmath)
 
 JLaTeXMath is a Java library. Its main purpose is to display mathematical formulas written in LaTeX. JLaTeXMath is the best Java library to display LaTeX code.
