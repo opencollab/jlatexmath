@@ -1,3 +1,8 @@
+jlatexmath (unreleased)
+	* Relicense JLaTeXMath under a dual license: GPL-2.0-or-later with the
+	  Classpath exception OR MIT (see LICENSE, LICENSE-MIT and issue #112).
+	  The bundled fonts keep their own licenses.
+
 jlatexmath (1.0.8)
         * Fix javadoc so that project builds with Java 11 and 12
 
