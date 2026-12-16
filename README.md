@@ -1,8 +1,7 @@
 <img src="docs/images/Logo.png"/>
 
-<a href="https://travis-ci.org/opencollab/jlatexmath"><img src="https://travis-ci.org/opencollab/jlatexmath.svg"/></a><br/>
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.scilab.forge/jlatexmath/badge.svg?style=flat)](https://maven-badges.herokuapp.com/maven-central/org.scilab.forge/jlatexmath)<br/>
-[![Coverage Status](https://coveralls.io/repos/github/opencollab/jlatexmath/badge.svg?branch=master)](https://coveralls.io/github/opencollab/jlatexmath?branch=master)
+[![CI](https://github.com/opencollab/jlatexmath/actions/workflows/ci.yml/badge.svg)](https://github.com/opencollab/jlatexmath/actions/workflows/ci.yml)<br/>
+[![Maven Central](https://img.shields.io/maven-central/v/org.scilab.forge/jlatexmath)](https://central.sonatype.com/artifact/org.scilab.forge/jlatexmath)
 
 JLaTeXMath is a Java library. Its main purpose is to display mathematical formulas written in LaTeX. JLaTeXMath is the best Java library to display LaTeX code.
 
@@ -46,9 +45,11 @@ and a third one :
 
 <i>JLaTeXMath</i> is a fork of the excellent project <a href="http://jmathtex.sourceforge.net/">JMathTeX</a>.
 
-To build the jlatexmath artifacts just type
+To build the jlatexmath artifacts (Java 8 or later and Maven are required) just type
     
     mvn clean install
+
+The tests compare rendered formulas with reference images and run without a display.
 
 Some examples are provided to show how to use easily the library.
 
@@ -73,11 +74,4 @@ To run jmh benchmarks (measuring parse and render performance):
 # benchmarks are in core module
 cd jlatexmath
 mvn clean install -P benchmark
-```
-
-## Code coverage
-To run code coverage
-
-```bash
-mvn -DrepoToken=TOKEN clean cobertura:cobertura coveralls:report
 ```
