@@ -45,7 +45,7 @@
         <java.version>1.7</java.version>
         <fop.version>1.0</fop.version>
         <junit.version>4.12</junit.version>
-        <jar.plugin.version>3.0.2</jar.plugin.version>
+        <jar.plugin.version>3.4.2</jar.plugin.version>
         <build.helper.plugin.version>1.12</build.helper.plugin.version>
         <!-- nexus staging version should match the one used in sonatype-parent -->
         <nexus.staging.plugin.version>1.6.5</nexus.staging.plugin.version>
