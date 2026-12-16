@@ -74,6 +74,7 @@
                                     <targetPath>META-INF</targetPath>
                                     <includes>
                                         <include>LICENSE</include>
+                                        <include>LICENSE-MIT</include>
                                         <include>COPYING</include>
                                     </includes>
                                 </resource>

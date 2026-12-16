@@ -55,6 +55,15 @@ Some examples are provided to show how to use easily the library.
 Have fun and if you meet any problem, don't hesitate to create a new issue on github.
 
 ## License
+JLaTeXMath is dual-licensed: you may use it under the terms of either
+
+* the GNU General Public License, version 2 or (at your option) any later version, with the Classpath exception (see [LICENSE](LICENSE) and [COPYING](COPYING)), or
+* the MIT License (see [LICENSE-MIT](LICENSE-MIT)),
+
+at your option (`SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT`).
+
+The fonts shipped with JLaTeXMath are not covered by this dual license and keep their own licenses (OFL, Knuth License, public domain, and GPL-2.0 for the Greek fonts of `jlatexmath-font-greek`); see the "Fonts" section of [LICENSE](LICENSE).
+
 Regarding JLaTeXMath’s Classpath Exception and JavaScript: If you use the Google Web Toolkit (GWT) to compile JLaTeXMath to an “executable” (in JavaScript) you can then include/link this “executable” JavaScript library on a website or inside another program. In this case the rest of the website/program need not be licensed under the GPL.
 
 ## Benchmarks

@@ -16,9 +16,15 @@
 
     <licenses>
         <license>
-            <name>GPLv2 with Classpath Exception</name>
-            <url>http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt</url>
+            <name>GPLv2 or later with Classpath Exception</name>
+            <url>https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt</url>
             <distribution>repo</distribution>
+        </license>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+            <comments>JLaTeXMath is dual-licensed: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT. The bundled fonts keep their own licenses.</comments>
         </license>
     </licenses>
 
