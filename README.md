@@ -46,7 +46,7 @@ and a third one :
 
 <i>JLaTeXMath</i> is a fork of the excellent project <a href="http://jmathtex.sourceforge.net/">JMathTeX</a>.
 
-To build the jlatexmath artifacts just type
+To build the jlatexmath artifacts (Java 8 or later and Maven are required) just type
     
     mvn clean install
 
