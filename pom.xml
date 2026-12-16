@@ -56,7 +56,7 @@
         <jar.plugin.version>3.5.1</jar.plugin.version>
         <build.helper.plugin.version>3.9.0</build.helper.plugin.version>
         <!-- nexus staging version should match the one used in sonatype-parent -->
-        <nexus.staging.plugin.version>1.6.5</nexus.staging.plugin.version>
+        <nexus.staging.plugin.version>1.7.0</nexus.staging.plugin.version>
         <scm.url>scm:git:https://github.com/opencollab/jlatexmath.git</scm.url>
     </properties>
 
