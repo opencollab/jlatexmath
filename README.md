@@ -50,6 +50,8 @@ To build the jlatexmath artifacts (Java 8 or later and Maven are required) just 
     
     mvn clean install
 
+The tests compare rendered formulas with reference images and run without a display.
+
 Some examples are provided to show how to use easily the library.
 
 Have fun and if you meet any problem, don't hesitate to create a new issue on github.
