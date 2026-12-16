@@ -11,7 +11,7 @@
     <name>${project.artifactId}</name>
     <description>A Java API to render LaTeX</description>
     <properties>
-        <jmh.version>1.19</jmh.version>
+        <jmh.version>1.37</jmh.version>
     </properties>
 
     <dependencies>
