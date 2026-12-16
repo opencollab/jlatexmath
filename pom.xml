@@ -53,8 +53,8 @@
         <maven.compiler.target>1.8</maven.compiler.target>
         <fop.version>2.11</fop.version>
         <junit.version>4.13.2</junit.version>
-        <jar.plugin.version>3.4.2</jar.plugin.version>
-        <build.helper.plugin.version>3.6.1</build.helper.plugin.version>
+        <jar.plugin.version>3.5.1</jar.plugin.version>
+        <build.helper.plugin.version>3.9.0</build.helper.plugin.version>
         <!-- nexus staging version should match the one used in sonatype-parent -->
         <nexus.staging.plugin.version>1.6.5</nexus.staging.plugin.version>
         <scm.url>scm:git:https://github.com/opencollab/jlatexmath.git</scm.url>
@@ -78,12 +78,12 @@
                 <inherited>true</inherited>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.14.0</version>
+                <version>3.16.0</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-source-plugin</artifactId>
-                <version>3.3.1</version>
+                <version>3.4.0</version>
                 <executions>
                     <execution>
                         <id>attach-sources</id>
@@ -96,7 +96,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.11.2</version>
+                <version>3.12.0</version>
                 <configuration>
                     <doclint>none</doclint>
                     <source>8</source>
