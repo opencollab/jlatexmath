@@ -78,7 +78,7 @@ public class TeXFormulaParser {
                         "Error invoking the method '" + methodName
                         + "' on the temporary TeXFormula '" + objectName
                         + "' while constructing the predefined TeXFormula '"
-                        + formulaName + "'!\n" + e.toString());
+                        + formulaName + "'!\n" + e.toString(), e);
                 }
             }
         }
@@ -109,7 +109,7 @@ public class TeXFormulaParser {
                 throw new XMLResourceParseException(
                     "Error creating the temporary TeXFormula '" + name
                     + "' while constructing the predefined TeXFormula '"
-                    + formulaName + "'!\n" + e.toString());
+                    + formulaName + "'!\n" + e.toString(), e);
             }
         }
     }
@@ -145,12 +145,12 @@ public class TeXFormulaParser {
                 throw new XMLResourceParseException(
                     "Error creating the temporary command '" + name
                     + "' while constructing the predefined command '"
-                    + formulaName + "'!\n" + err);
+                    + formulaName + "'!\n" + err, e);
             } catch (Exception e) {
                 throw new XMLResourceParseException(
                     "Error creating the temporary command '" + name
                     + "' while constructing the predefined command '"
-                    + formulaName + "'!\n" + e.toString());
+                    + formulaName + "'!\n" + e.toString(), e);
             }
         }
     }

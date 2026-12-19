@@ -38,7 +38,7 @@ import javax.imageio.ImageIO;
  */
 public class GraphicsAtom extends Atom {
 
-    private BufferedImage image = null;
+    private BufferedImage image;
     private BufferedImage bimage;
     private int w, h;
 

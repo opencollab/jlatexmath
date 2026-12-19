@@ -564,7 +564,7 @@ class PredefMacroInfo extends MacroInfo {
                 return null;
             }
         } catch (Exception e) {
-            throw new ParseException("Problem with command " + args[0] + " at position " + tp.getLine() + ":" + tp.getCol() + "\n" + e.getMessage());
+            throw new ParseException("Problem with command " + args[0] + " at position " + tp.getLine() + ":" + tp.getCol() + "\n" + e.getMessage(), e);
         }
     }
 }

@@ -121,7 +121,7 @@ public class GlueSettingsParser {
                     val = Double.parseDouble(attrVal);
             } catch (NumberFormatException e) {
                 throw new XMLResourceParseException(RESOURCE_NAME, "GlueType",
-                                                    names[i], "has an invalid real value '" + attrVal + "'!");
+                                                    names[i], "has an invalid real value '" + attrVal + "'!", e);
             }
             values[i] = (float) val;
         }

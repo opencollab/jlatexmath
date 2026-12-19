@@ -28,7 +28,7 @@ package org.scilab.forge.jlatexmath;
  */
 public class MathAtom extends Atom {
 
-    private int style = TeXConstants.STYLE_DISPLAY;
+    private int style;
     protected Atom base;
 
     public MathAtom(Atom base, int style) {

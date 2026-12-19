@@ -228,7 +228,7 @@ public class SpaceAtom extends Atom {
         while (i < lgth.length() && !Character.isLetter(lgth.charAt(i))) {
             i++;
         }
-        float f = 0;
+        float f;
         try {
             f = Float.parseFloat(lgth.substring(0, i));
         } catch (NumberFormatException e) {

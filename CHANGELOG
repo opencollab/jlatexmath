@@ -8,6 +8,10 @@ jlatexmath (1.1.1)
 	  addSymbolAtom(String), addSymbolMappings(String) and createImage
 	  (#141).
 
+	* Keep the original error as the cause of ParseException,
+	  ResourceParseException and AlphabetRegistrationException, so its stack
+	  trace is no longer lost (#142).
+
 	* Run PMD static analysis in CI and fix its findings (#140).
 
 jlatexmath (1.1)
