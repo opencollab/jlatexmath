@@ -27,6 +27,7 @@
 package org.scilab.forge.jlatexmath;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -236,7 +237,7 @@ public class SpaceAtom extends Atom {
 
         int unit;
         if (i != lgth.length()) {
-            unit = getUnit(lgth.substring(i).toLowerCase());
+            unit = getUnit(lgth.substring(i).toLowerCase(Locale.ROOT));
         } else {
             unit = TeXConstants.UNIT_PIXEL;
         }

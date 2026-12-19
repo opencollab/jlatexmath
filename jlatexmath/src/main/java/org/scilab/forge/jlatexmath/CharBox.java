@@ -73,7 +73,7 @@ public class CharBox extends Box {
                      size / TeXFormula.FONT_SCALE_FACTOR);
         }
 
-        if (g2.getFont() != font) {
+        if (!font.equals(g2.getFont())) {
             g2.setFont(font);
         }
 

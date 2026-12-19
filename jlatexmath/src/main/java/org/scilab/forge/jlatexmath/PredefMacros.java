@@ -25,6 +25,7 @@ package org.scilab.forge.jlatexmath;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.util.Locale;
 import java.util.Map;
 import java.util.StringTokenizer;
 
@@ -171,7 +172,7 @@ public class PredefMacros {
 
         int unit;
         if (i != args[1].length()) {
-            unit = SpaceAtom.getUnit(args[1].substring(i).toLowerCase());
+            unit = SpaceAtom.getUnit(args[1].substring(i).toLowerCase(Locale.ROOT));
         } else {
             unit = TeXConstants.UNIT_POINT;
         }
@@ -1692,7 +1693,7 @@ public class PredefMacros {
         }
 
         if (args[0].charAt(0) == 'r') {
-            roman = roman.toLowerCase();
+            roman = roman.toLowerCase(Locale.ROOT);
         }
 
         return new TeXFormula(roman, false).root;

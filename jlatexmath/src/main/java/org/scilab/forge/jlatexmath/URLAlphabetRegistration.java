@@ -25,6 +25,7 @@ package org.scilab.forge.jlatexmath;
 
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.util.Locale;
 
 public class URLAlphabetRegistration implements AlphabetRegistration {
 
@@ -49,13 +50,14 @@ public class URLAlphabetRegistration implements AlphabetRegistration {
 
     public Object getPackage() throws AlphabetRegistrationException {
         URL urls[] = {url};
-        language = language.toLowerCase();
+        language = language.toLowerCase(Locale.ROOT);
         String name = "org.scilab.forge.jlatexmath." + language
                       + "." + Character.toString(Character.toUpperCase(language.charAt(0)))
                       + language.substring(1, language.length()) + "Registration";
 
         try {
-            ClassLoader loader = new URLClassLoader(urls);
+            // kept open: the alphabet loads its fonts through it later
+            ClassLoader loader = new URLClassLoader(urls); // NOPMD - CloseResource
             pack = (AlphabetRegistration) Class.forName(name, true, loader).newInstance();
         } catch (ClassNotFoundException e) {
             throw new AlphabetRegistrationException("Class at " + url + " cannot be got.");

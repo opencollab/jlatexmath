@@ -31,6 +31,7 @@ package org.scilab.forge.jlatexmath.fop;
 import java.awt.Color;
 import java.awt.geom.Point2D;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.StringTokenizer;
 
@@ -104,7 +105,7 @@ public class JLaTeXMathElement extends JLaTeXMathObj {
 
             String unit = "px";
             if (i != s.length()) {
-                unit = s.substring(i).toLowerCase();
+                unit = s.substring(i).toLowerCase(Locale.ROOT);
             }
 
             sum += FixedLength.getInstance(w, unit).getValue();

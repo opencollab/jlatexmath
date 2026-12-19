@@ -369,8 +369,8 @@ public class DefaultTeXFontParser {
             try {
                 if (fontIn != null)
                     fontIn.close();
-            } catch (IOException ioex) {
-                throw new RuntimeException("Close threw exception", ioex);
+            } catch (IOException ignored) {
+                // the font has been read already, a failing close does not matter
             }
         }
     }

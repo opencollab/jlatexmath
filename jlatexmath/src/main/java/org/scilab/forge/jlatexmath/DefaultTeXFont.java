@@ -26,7 +26,7 @@ package org.scilab.forge.jlatexmath;
 
 import java.awt.Font;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -123,13 +123,11 @@ public class DefaultTeXFont implements TeXFont {
     }
 
     public static void addTeXFontDescription(String file) throws ResourceParseException {
-        FileInputStream in;
-        try {
-            in = new FileInputStream(file);
-        } catch (FileNotFoundException e) {
+        try (FileInputStream in = new FileInputStream(file)) {
+            addTeXFontDescription(in, file);
+        } catch (IOException e) {
             throw new ResourceParseException(file, e);
         }
-        addTeXFontDescription(in, file);
     }
 
     public static void addTeXFontDescription(InputStream in, String name) throws ResourceParseException {
