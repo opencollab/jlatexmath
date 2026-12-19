@@ -195,7 +195,7 @@ public class DefaultTeXFontParser {
         try {
             font = factory.newDocumentBuilder().parse(file).getDocumentElement();
         } catch (Exception e) {
-            throw new XMLResourceParseException("Cannot find the file " + name + "!" + e.toString());
+            throw new XMLResourceParseException("Cannot find the file " + name + "!" + e.toString(), e);
         }
 
         String fontName = getAttrValueAndCheckIfNotNull("name", font);
@@ -364,7 +364,7 @@ public class DefaultTeXFontParser {
         } catch (Exception e) {
             throw new XMLResourceParseException(RESOURCE_NAME
                                                 + ": error reading font '" + name + "'. Error message: "
-                                                + e.getMessage());
+                                                + e.getMessage(), e);
         } finally {
             try {
                 if (fontIn != null)
@@ -394,7 +394,7 @@ public class DefaultTeXFontParser {
                         map = factory.newDocumentBuilder().parse(base.getClass().getResourceAsStream(include)).getDocumentElement();
                     }
                 } catch (Exception e) {
-                    throw new XMLResourceParseException("Cannot find the file " + include + "!");
+                    throw new XMLResourceParseException("Cannot find the file " + include + "!", e);
                 }
                 NodeList listM = map.getElementsByTagName(SYMBOL_MAPPING_EL);
                 for (int j = 0; j < listM.getLength(); j++) {
@@ -572,12 +572,12 @@ public class DefaultTeXFontParser {
         String attrValue = getAttrValueAndCheckIfNotNull(attrName, element);
 
         // try parsing string to float value
-        float res = 0;
+        float res;
         try {
             res = (float) Double.parseDouble(attrValue);
         } catch (NumberFormatException e) {
             throw new XMLResourceParseException(RESOURCE_NAME, element.getTagName(),
-                                                attrName, "has an invalid real value!");
+                                                attrName, "has an invalid real value!", e);
         }
         // parsing OK
         return res;
@@ -588,12 +588,12 @@ public class DefaultTeXFontParser {
         String attrValue = getAttrValueAndCheckIfNotNull(attrName, element);
 
         // try parsing string to integer value
-        int res = 0;
+        int res;
         try {
             res = Integer.parseInt(attrValue);
         } catch (NumberFormatException e) {
             throw new XMLResourceParseException(RESOURCE_NAME, element.getTagName(),
-                                                attrName, "has an invalid integer value!");
+                                                attrName, "has an invalid integer value!", e);
         }
         // parsing OK
         return res;
@@ -606,12 +606,12 @@ public class DefaultTeXFontParser {
             return defaultValue;
         else {
             // try parsing string to integer value
-            int res = 0;
+            int res;
             try {
                 res = Integer.parseInt(attrValue);
             } catch (NumberFormatException e) {
                 throw new XMLResourceParseException(RESOURCE_NAME, element
-                                                    .getTagName(), attrName, "has an invalid integer value!");
+                                                    .getTagName(), attrName, "has an invalid integer value!", e);
             }
             // parsing OK
             return res;
@@ -625,12 +625,12 @@ public class DefaultTeXFontParser {
             return defaultValue;
         else {
             // try parsing string to float value
-            float res = 0;
+            float res;
             try {
                 res = (float) Double.parseDouble(attrValue);
             } catch (NumberFormatException e) {
                 throw new XMLResourceParseException(RESOURCE_NAME, element
-                                                    .getTagName(), attrName, "has an invalid float value!");
+                                                    .getTagName(), attrName, "has an invalid float value!", e);
             }
             // parsing OK
             return res;

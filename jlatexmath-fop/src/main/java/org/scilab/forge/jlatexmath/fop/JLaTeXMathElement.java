@@ -96,7 +96,7 @@ public class JLaTeXMathElement extends JLaTeXMathObj {
             while (i < s.length() && !Character.isLetter(s.charAt(i))) {
                 i++;
             }
-            double w = 0;
+            double w;
             try {
                 w = Double.parseDouble(s.substring(0, i));
             } catch (NumberFormatException e) {

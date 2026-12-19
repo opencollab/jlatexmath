@@ -60,9 +60,9 @@ public class URLAlphabetRegistration implements AlphabetRegistration {
             ClassLoader loader = new URLClassLoader(urls); // NOPMD - CloseResource
             pack = (AlphabetRegistration) Class.forName(name, true, loader).newInstance();
         } catch (ClassNotFoundException e) {
-            throw new AlphabetRegistrationException("Class at " + url + " cannot be got.");
+            throw new AlphabetRegistrationException("Class at " + url + " cannot be got.", e);
         } catch (Exception e) {
-            throw new AlphabetRegistrationException("Problem in loading the class at " + url + " :\n" + e.getMessage());
+            throw new AlphabetRegistrationException("Problem in loading the class at " + url + " :\n" + e.getMessage(), e);
         }
         return pack;
     }

@@ -31,7 +31,7 @@ import java.awt.Graphics2D;
  */
 public class GlueBox extends Box {
 
-    protected float stretch = 0, shrink = 0;
+    protected float stretch, shrink;
 
     public GlueBox(float space, float stretch, float shrink) {
         this.width = space;

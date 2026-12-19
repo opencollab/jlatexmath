@@ -126,7 +126,7 @@ public class PredefMacros {
             }
             return new LongdivAtom(divisor, dividend);
         } catch (NumberFormatException e) {
-            throw new ParseException("Divisor and dividend must be integer numbers");
+            throw new ParseException("Divisor and dividend must be integer numbers", e);
         }
     }
 
@@ -163,11 +163,11 @@ public class PredefMacros {
         while (i < args[1].length() && !Character.isLetter(args[1].charAt(i))) {
             i++;
         }
-        float f = 0;
+        float f;
         try {
             f = Float.parseFloat(args[1].substring(0, i));
         } catch (NumberFormatException e) {
-            throw new ParseException(e.toString());
+            throw new ParseException(e.toString(), e);
         }
 
         int unit;
@@ -1302,7 +1302,7 @@ public class PredefMacros {
     }
 
     public static final Atom definecolor_macro(final TeXParser tp, final String[] args) throws ParseException {
-        Color color = null;
+        Color color;
         if ("gray".equals(args[2])) {
             float f = Float.parseFloat(args[3]);
             color = new Color(f, f, f);
@@ -1334,7 +1334,7 @@ public class PredefMacros {
         try {
             return new ColorAtom(new TeXFormula(tp, args[2]).root, null, ColorAtom.getColor(args[1]));
         } catch (NumberFormatException e) {
-            throw new ParseException(e.toString());
+            throw new ParseException(e.toString(), e);
         }
     }
 
@@ -1342,7 +1342,7 @@ public class PredefMacros {
         try {
             return new ColorAtom(new TeXFormula(tp, args[2]).root, ColorAtom.getColor(args[1]), null);
         } catch (NumberFormatException e) {
-            throw new ParseException(e.toString());
+            throw new ParseException(e.toString(), e);
         }
     }
 
@@ -1834,7 +1834,7 @@ public class PredefMacros {
         Map<String, String> map = tp.formula.jlmXMLMap;
         String str = args[1];
         StringBuffer buffer = new StringBuffer();
-        int start = 0;
+        int start;
         int pos;
         while ((pos = str.indexOf("$")) != -1) {
             if (pos < str.length() - 1) {
