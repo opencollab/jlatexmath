@@ -5,6 +5,8 @@ package org.scilab.forge.jlatexmath.examples.export;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Insets;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -19,6 +21,7 @@ import org.apache.batik.svggen.SVGGeneratorContext;
 import org.apache.batik.svggen.SVGGraphics2D;
 import org.apache.batik.transcoder.TranscoderInput;
 import org.apache.batik.transcoder.TranscoderOutput;
+import org.apache.fop.configuration.DefaultConfigurationBuilder;
 import org.apache.fop.render.ps.EPSTranscoder;
 import org.apache.fop.render.ps.PSTranscoder;
 import org.apache.fop.svg.AbstractFOPTranscoder;
@@ -37,6 +40,49 @@ public class Convert {
     public static final int PDF = 0;
     public static final int PS = 1;
     public static final int EPS = 2;
+
+    // Font directories of the jlatexmath modules, relative to this module.
+    private static final String[] FONT_DIRS = {
+        "../jlatexmath/src/main/resources/org/scilab/forge/jlatexmath/fonts",
+        "../jlatexmath-font-cyrillic/src/main/resources/org/scilab/forge/jlatexmath/cyrillic/fonts",
+        "../jlatexmath-font-greek/src/main/resources/org/scilab/forge/jlatexmath/greek/fonts",
+    };
+
+    /**
+     * Register the jlatexmath fonts with FOP so that text in a non-shaped SVG
+     * is rendered with them instead of falling back to the base-14 fonts
+     * (which lack many of the glyphs, e.g. U+00AD used for \Omega).
+     */
+    private static void configureFonts(AbstractFOPTranscoder trans) throws Exception {
+        StringBuilder cfg = new StringBuilder("<cfg><fonts>");
+        for (String dir : FONT_DIRS) {
+            addFonts(new File(dir), cfg);
+        }
+        cfg.append("</fonts></cfg>");
+        trans.configure(new DefaultConfigurationBuilder().build(
+                new ByteArrayInputStream(cfg.toString().getBytes("UTF-8"))));
+    }
+
+    private static void addFonts(File dir, StringBuilder cfg) {
+        File[] files = dir.listFiles();
+        if (files == null) {
+            return;
+        }
+        for (File f : files) {
+            String name = f.getName();
+            if (f.isDirectory()) {
+                addFonts(f, cfg);
+            } else if (name.endsWith(".ttf")) {
+                // The font family name is the file name, e.g. jlm_cmr10
+                String family = name.substring(0, name.length() - 4);
+                cfg.append("<font kerning=\"yes\" embed-url=\"")
+                   .append(f.getAbsoluteFile().toURI())
+                   .append("\"><font-triplet name=\"")
+                   .append(family)
+                   .append("\" style=\"normal\" weight=\"normal\"/></font>");
+            }
+        }
+    }
 
     public static void toSVG(String latex, String file, boolean fontAsShapes) throws IOException {
         DOMImplementation domImpl = GenericDOMImplementation.getDOMImplementation();
@@ -85,6 +131,7 @@ public class Convert {
         }
 
         try {
+            configureFonts(trans);
             String filename = "target/" + inSVG;
             System.out.println("transcoding "
                                + filename);

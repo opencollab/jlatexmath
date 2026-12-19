@@ -51,7 +51,7 @@
         <java.version>8</java.version>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
-        <fop.version>2.11</fop.version>
+        <fop.version>2.12</fop.version>
         <junit.version>4.13.2</junit.version>
         <jar.plugin.version>3.5.1</jar.plugin.version>
         <build.helper.plugin.version>3.9.0</build.helper.plugin.version>
