@@ -672,10 +672,8 @@ public class TeXParser {
                         }
 
                         formula.add(new MathAtom(new TeXFormula(this, getDollarGroup(DOLLAR), false).root, style));
-                        if (doubleDollar) {
-                            if (parseString.charAt(pos) == DOLLAR) {
-                                pos++;
-                            }
+                        if (doubleDollar && parseString.charAt(pos) == DOLLAR) {
+                            pos++;
                         }
                     }
                     break;
@@ -1128,10 +1126,9 @@ public class TeXParser {
                     return new ColorAtom(new RomanAtom(new TeXFormula("\\text{(Unknown char " + ((int) c) + ")}").root), null, Color.RED);
                 }
             } else {
-                if (!ignoreWhiteSpace) {// we are in text mode
-                    if (TeXFormula.symbolTextMappings[c] != null) {
-                        return SymbolAtom.get(TeXFormula.symbolTextMappings[c]).setUnicode(c);
-                    }
+                // in text mode
+                if (!ignoreWhiteSpace && TeXFormula.symbolTextMappings[c] != null) {
+                    return SymbolAtom.get(TeXFormula.symbolTextMappings[c]).setUnicode(c);
                 }
                 if (TeXFormula.symbolFormulaMappings != null && TeXFormula.symbolFormulaMappings[c] != null) {
                     return new TeXFormula(TeXFormula.symbolFormulaMappings[c]).root;
@@ -1213,7 +1210,7 @@ public class TeXParser {
         } catch (FormulaNotFoundException e) {
             try {
                 return SymbolAtom.get(command);
-            } catch (SymbolNotFoundException e1) { }
+            } catch (SymbolNotFoundException ignored) { }
         }
 
         // not a valid command or symbol or predefined TeXFormula found
@@ -1399,7 +1396,7 @@ public class TeXParser {
         return Character.isLetter(ch) || (atIsLetter != 0 && ch == '@');
     }
 
-    private final void skipWhiteSpace() {
+    private void skipWhiteSpace() {
         char c;
         while (pos < len) {
             c = parseString.charAt(pos);

@@ -32,7 +32,7 @@ package org.scilab.forge.jlatexmath;
  */
 public interface TeXFont {
 
-    public static final int NO_FONT = -1;
+    int NO_FONT = -1;
 
     /**
      * Derives a new {@link TeXFont} object with the given point size
@@ -40,23 +40,23 @@ public interface TeXFont {
      * @param pointSize the new size (in points) of the derived {@link TeXFont}
      * @return a <b>copy</b> of this {@link TeXFont} with the new size
      */
-    public TeXFont deriveFont(float pointSize);
+    TeXFont deriveFont(float pointSize);
 
-    public TeXFont scaleFont(float factor);
+    TeXFont scaleFont(float factor);
 
-    public float getScaleFactor();
+    float getScaleFactor();
 
-    public float getAxisHeight(int style);
+    float getAxisHeight(int style);
 
-    public float getBigOpSpacing1(int style);
+    float getBigOpSpacing1(int style);
 
-    public float getBigOpSpacing2(int style);
+    float getBigOpSpacing2(int style);
 
-    public float getBigOpSpacing3(int style);
+    float getBigOpSpacing3(int style);
 
-    public float getBigOpSpacing4(int style);
+    float getBigOpSpacing4(int style);
 
-    public float getBigOpSpacing5(int style);
+    float getBigOpSpacing5(int style);
 
     /**
      * Get a Char-object specifying the given character in the given text style with
@@ -69,7 +69,7 @@ public interface TeXFont {
      * @throws TextStyleMappingNotFoundException if there's no text style defined with
      * 		the given name
      */
-    public Char getChar(char c, String textStyle, int style)
+    Char getChar(char c, String textStyle, int style)
     throws TextStyleMappingNotFoundException;
 
     /**
@@ -79,7 +79,7 @@ public interface TeXFont {
      * @param style the style in which the atom should be drawn
      * @return the Char-object for this character containing metric information
      */
-    public Char getChar(CharFont cf, int style);
+    Char getChar(CharFont cf, int style);
 
     /**
      * Get a Char-object for the given symbol with metric information depending on
@@ -91,7 +91,7 @@ public interface TeXFont {
      * @throws SymbolMappingNotFoundException if there's no symbol defined with the given
      * 			name
      */
-    public Char getChar(String name, int style)
+    Char getChar(String name, int style)
     throws SymbolMappingNotFoundException;
 
     /**
@@ -102,13 +102,13 @@ public interface TeXFont {
      * @param style the style in which the atom should be drawn
      * @return the Char-object specifying the given character in the default text style
      */
-    public Char getDefaultChar(char c, int style);
+    Char getDefaultChar(char c, int style);
 
-    public float getDefaultRuleThickness(int style);
+    float getDefaultRuleThickness(int style);
 
-    public float getDenom1(int style);
+    float getDenom1(int style);
 
-    public float getDenom2(int style);
+    float getDenom2(int style);
 
     /**
      * Get an Extension-object for the given Char containing the 4 possible parts to
@@ -119,7 +119,7 @@ public interface TeXFont {
      * @param style the style in which the atom should be drawn
      * @return an Extension object containing the 4 possible parts
      */
-    public Extension getExtension(Char c, int style);
+    Extension getExtension(Char c, int style);
 
     /**
      * Get the kern value to be inserted between the given characters in the given style.
@@ -129,7 +129,7 @@ public interface TeXFont {
      * @param style the style in which the atom should be drawn
      * @return the kern value between both characters (default 0)
      */
-    public float getKern(CharFont left, CharFont right, int style);
+    float getKern(CharFont left, CharFont right, int style);
 
     /**
      * Get the ligature that replaces both characters (if any).
@@ -138,9 +138,9 @@ public interface TeXFont {
      * @param right right character
      * @return a ligature replacing both characters (or null: no ligature)
      */
-    public CharFont getLigature(CharFont left, CharFont right);
+    CharFont getLigature(CharFont left, CharFont right);
 
-    public int getMuFontId();
+    int getMuFontId();
 
     /**
      * Get the next larger version of the given character. This is only called if
@@ -150,21 +150,21 @@ public interface TeXFont {
      * @param style the style in which the atom should be drawn
      * @return the next larger version of this character
      */
-    public Char getNextLarger(Char c, int style);
+    Char getNextLarger(Char c, int style);
 
-    public float getNum1(int style);
+    float getNum1(int style);
 
-    public float getNum2(int style);
+    float getNum2(int style);
 
-    public float getNum3(int style);
+    float getNum3(int style);
 
-    public float getQuad(int style, int fontCode);
+    float getQuad(int style, int fontCode);
 
     /**
      *
      * @return the point size of this TeXFont
      */
-    public float getSize();
+    float getSize();
 
     /**
      * Get the kern amount of the character defined by the given CharFont followed by the
@@ -176,56 +176,56 @@ public interface TeXFont {
      * @return the kern amount of the character defined by cf followed by the
      * "skewchar" of it's font.
      */
-    public float getSkew(CharFont cf, int style);
+    float getSkew(CharFont cf, int style);
 
-    public float getSpace(int style);
+    float getSpace(int style);
 
-    public float getSub1(int style);
+    float getSub1(int style);
 
-    public float getSub2(int style);
+    float getSub2(int style);
 
-    public float getSubDrop(int style);
+    float getSubDrop(int style);
 
-    public float getSup1(int style);
+    float getSup1(int style);
 
-    public float getSup2(int style);
+    float getSup2(int style);
 
-    public float getSup3(int style);
+    float getSup3(int style);
 
-    public float getSupDrop(int style);
+    float getSupDrop(int style);
 
-    public float getXHeight(int style, int fontCode);
+    float getXHeight(int style, int fontCode);
 
-    public float getEM(int style);
+    float getEM(int style);
 
     /**
      *
      * @param c a character
      * @return true if the given character has a larger version, false otherwise
      */
-    public boolean hasNextLarger(Char c);
+    boolean hasNextLarger(Char c);
 
-    public boolean hasSpace(int font);
+    boolean hasSpace(int font);
 
-    public void setBold(boolean bold);
+    void setBold(boolean bold);
 
-    public boolean getBold();
+    boolean getBold();
 
-    public void setRoman(boolean rm);
+    void setRoman(boolean rm);
 
-    public boolean getRoman();
+    boolean getRoman();
 
-    public void setTt(boolean tt);
+    void setTt(boolean tt);
 
-    public boolean getTt();
+    boolean getTt();
 
-    public void setIt(boolean it);
+    void setIt(boolean it);
 
-    public boolean getIt();
+    boolean getIt();
 
-    public void setSs(boolean ss);
+    void setSs(boolean ss);
 
-    public boolean getSs();
+    boolean getSs();
 
     /**
      *
@@ -233,7 +233,7 @@ public interface TeXFont {
      * @return true if the given character contains extension information to buid
      * 			an arbitrary large version of this character.
      */
-    public boolean isExtensionChar(Char c);
+    boolean isExtensionChar(Char c);
 
-    public TeXFont copy();
+    TeXFont copy();
 }

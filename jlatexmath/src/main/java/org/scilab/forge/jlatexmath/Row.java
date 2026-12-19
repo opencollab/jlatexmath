@@ -39,5 +39,5 @@ public interface Row {
      *
      * @param dummy the dummy that comes just before this "composed atom"
      */
-    public void setPreviousAtom(Dummy dummy);
+    void setPreviousAtom(Dummy dummy);
 }

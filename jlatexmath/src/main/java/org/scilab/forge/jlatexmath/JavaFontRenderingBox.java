@@ -54,7 +54,7 @@ public class JavaFontRenderingBox extends Box {
             KERNING_ON = (Integer) (TextAttribute.class.getField("KERNING_ON").get(TextAttribute.class));
             LIGATURES = (TextAttribute) (TextAttribute.class.getField("LIGATURES").get(TextAttribute.class));
             LIGATURES_ON = (Integer) (TextAttribute.class.getField("LIGATURES_ON").get(TextAttribute.class));
-        } catch (Exception e) { }
+        } catch (Exception ignored) { }
     }
 
     public JavaFontRenderingBox(String str, int type, float size, Font f, boolean kerning) {

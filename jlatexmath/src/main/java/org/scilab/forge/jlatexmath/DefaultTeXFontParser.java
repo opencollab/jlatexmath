@@ -58,7 +58,7 @@ public class DefaultTeXFontParser {
     private static boolean shouldRegisterFonts = true;
     private static DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
     private static interface CharChildParser { // NOPMD
-        public void parse(Element el, char ch, FontInfo info) throws XMLResourceParseException;
+        void parse(Element el, char ch, FontInfo info) throws XMLResourceParseException;
     }
 
     private static class ExtensionParser implements CharChildParser {
@@ -70,15 +70,11 @@ public class DefaultTeXFontParser {
         public void parse(Element el, char ch, FontInfo info) throws ResourceParseException {
             int[] extensionChars = new int[4];
             // get required integer attributes
-            extensionChars[DefaultTeXFont.REP] = DefaultTeXFontParser
-                                                 .getIntAndCheck("rep", el);
+            extensionChars[DefaultTeXFont.REP] = getIntAndCheck("rep", el);
             // get optional integer attributes
-            extensionChars[DefaultTeXFont.TOP] = DefaultTeXFontParser
-                                                 .getOptionalInt("top", el, DefaultTeXFont.NONE);
-            extensionChars[DefaultTeXFont.MID] = DefaultTeXFontParser
-                                                 .getOptionalInt("mid", el, DefaultTeXFont.NONE);
-            extensionChars[DefaultTeXFont.BOT] = DefaultTeXFontParser
-                                                 .getOptionalInt("bot", el, DefaultTeXFont.NONE);
+            extensionChars[DefaultTeXFont.TOP] = getOptionalInt("top", el, DefaultTeXFont.NONE);
+            extensionChars[DefaultTeXFont.MID] = getOptionalInt("mid", el, DefaultTeXFont.NONE);
+            extensionChars[DefaultTeXFont.BOT] = getOptionalInt("bot", el, DefaultTeXFont.NONE);
 
             // parsing OK, add extension info
             info.setExtension(ch, extensionChars);
@@ -93,9 +89,9 @@ public class DefaultTeXFontParser {
 
         public void parse(Element el, char ch, FontInfo info) throws ResourceParseException {
             // get required integer attribute
-            int code = DefaultTeXFontParser.getIntAndCheck("code", el);
+            int code = getIntAndCheck("code", el);
             // get required float attribute
-            float kernAmount = DefaultTeXFontParser.getFloatAndCheck("val", el);
+            float kernAmount = getFloatAndCheck("val", el);
 
             // parsing OK, add kern info
             info.addKern(ch, (char) code, kernAmount);
@@ -110,8 +106,8 @@ public class DefaultTeXFontParser {
 
         public void parse(Element el, char ch, FontInfo info) throws ResourceParseException {
             // get required integer attributes
-            int code = DefaultTeXFontParser.getIntAndCheck("code", el);
-            int ligCode = DefaultTeXFontParser.getIntAndCheck("ligCode", el);
+            int code = getIntAndCheck("code", el);
+            int ligCode = getIntAndCheck("ligCode", el);
 
             // parsing OK, add ligature info
             info.addLigature(ch, (char) code, (char) ligCode);
@@ -126,8 +122,8 @@ public class DefaultTeXFontParser {
 
         public void parse(Element el, char ch, FontInfo info) throws ResourceParseException {
             // get required integer attributes
-            String fontId = DefaultTeXFontParser.getAttrValueAndCheckIfNotNull("fontId", el);
-            int code = DefaultTeXFontParser.getIntAndCheck("code", el);
+            String fontId = getAttrValueAndCheckIfNotNull("fontId", el);
+            int code = getIntAndCheck("code", el);
 
             // parsing OK, add "next larger" info
             info.setNextLarger(ch, (char) code, Font_ID.indexOf(fontId));
@@ -223,23 +219,23 @@ public class DefaultTeXFontParser {
         String bold = null;
         try {
             bold = getAttrValueAndCheckIfNotNull("boldVersion", font);
-        } catch (ResourceParseException e) {}
+        } catch (ResourceParseException ignored) { }
         String roman = null;
         try {
             roman = getAttrValueAndCheckIfNotNull("romanVersion", font);
-        } catch (ResourceParseException e) {}
+        } catch (ResourceParseException ignored) { }
         String ss = null;
         try {
             ss = getAttrValueAndCheckIfNotNull("ssVersion", font);
-        } catch (ResourceParseException e) {}
+        } catch (ResourceParseException ignored) { }
         String tt = null;
         try {
             tt = getAttrValueAndCheckIfNotNull("ttVersion", font);
-        } catch (ResourceParseException e) {}
+        } catch (ResourceParseException ignored) { }
         String it = null;
         try {
             it = getAttrValueAndCheckIfNotNull("itVersion", font);
-        } catch (ResourceParseException e) {}
+        } catch (ResourceParseException ignored) { }
 
         String path = name.substring(0, name.lastIndexOf("/") + 1) + fontName;
 
@@ -412,7 +408,7 @@ public class DefaultTeXFontParser {
                     String boldFontId = null;
                     try {
                         boldFontId = getAttrValueAndCheckIfNotNull("boldId", mapping);
-                    } catch (ResourceParseException e) {}
+                    } catch (ResourceParseException ignored) { }
 
                     if (boldFontId == null) {
                         res.put(symbolName, new CharFont((char) ch, Font_ID.indexOf(fontId)));
@@ -481,7 +477,7 @@ public class DefaultTeXFontParser {
             for (int i = 0; i < list.getLength(); i++) {
                 String name = ((Attr)list.item(i)).getName();
                 // set float value (if valid)
-                res.put(name, new Float(getFloatAndCheck(name, parameters)));
+                res.put(name, getFloatAndCheck(name, parameters));
             }
             return res;
         }
@@ -528,7 +524,7 @@ public class DefaultTeXFontParser {
                 String boldFontId = null;
                 try {
                     boldFontId = getAttrValueAndCheckIfNotNull("bold", mapping);
-                } catch (ResourceParseException e) {}
+                } catch (ResourceParseException ignored) { }
 
                 NodeList mapRangeList = mapping.getElementsByTagName("MapRange");
                 // iterate all mapping ranges

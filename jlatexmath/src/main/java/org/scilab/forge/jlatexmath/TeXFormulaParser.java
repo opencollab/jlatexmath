@@ -38,11 +38,11 @@ import org.w3c.dom.NodeList;
 public class TeXFormulaParser {
 
     private interface ActionParser { // NOPMD
-        public void parse(Element el) throws ResourceParseException;
+        void parse(Element el) throws ResourceParseException;
     }
 
     private interface ArgumentValueParser { // NOPMD
-        public Object parseValue(String value, String type)
+        Object parseValue(String value, String type)
         throws ResourceParseException;
     }
 
@@ -165,7 +165,7 @@ public class TeXFormulaParser {
         throws ResourceParseException {
             checkNullValue(value, type);
             try {
-                return new Float(Float.parseFloat(value));
+                return Float.valueOf(value);
             } catch (NumberFormatException e) {
                 throw new XMLResourceParseException(
                     PredefinedTeXFormulaParser.RESOURCE_NAME, "Argument",
@@ -185,7 +185,7 @@ public class TeXFormulaParser {
         throws ResourceParseException {
             checkNullValue(value, type);
             if (value.length() == 1) {
-                return new Character(value.charAt(0));
+                return Character.valueOf(value.charAt(0));
             } else {
                 throw new XMLResourceParseException(
                     PredefinedTeXFormulaParser.RESOURCE_NAME, "Argument",
@@ -228,7 +228,7 @@ public class TeXFormulaParser {
             checkNullValue(value, type);
             try {
                 int val = Integer.parseInt(value);
-                return new Float(val);
+                return Float.valueOf(val);
             } catch (NumberFormatException e) {
                 throw new XMLResourceParseException(
                     PredefinedTeXFormulaParser.RESOURCE_NAME, "Argument",

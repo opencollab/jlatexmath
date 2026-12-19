@@ -56,7 +56,7 @@ public class SpaceAtom extends Atom {
     }
 
     private static interface UnitConversion { // NOPMD
-        public float getPixelConversion(TeXEnvironment env);
+        float getPixelConversion(TeXEnvironment env);
     }
 
     private static UnitConversion[] unitConversions = new UnitConversion[] {
@@ -224,7 +224,9 @@ public class SpaceAtom extends Atom {
         }
 
         int i = 0;
-        for (; i < lgth.length() && !Character.isLetter(lgth.charAt(i)); i++);
+        while (i < lgth.length() && !Character.isLetter(lgth.charAt(i))) {
+            i++;
+        }
         float f = 0;
         try {
             f = Float.parseFloat(lgth.substring(0, i));

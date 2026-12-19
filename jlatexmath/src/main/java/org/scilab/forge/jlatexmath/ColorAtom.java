@@ -163,7 +163,7 @@ public class ColorAtom extends Atom implements Row {
                             float g = (float) Math.min(1, Math.max(Float.parseFloat(s), 0));
 
                             return new Color(g, g, g);
-                        } catch (NumberFormatException e) { }
+                        } catch (NumberFormatException ignored) { }
                     }
 
                     return Color.decode("#" + s);

@@ -57,7 +57,6 @@ public class JLaTeXMathElement extends JLaTeXMathObj {
     private float size;
     private Color fg;
     private TeXIcon icon = null;
-    private boolean bool = true;
     private String PR_COLOR = "PR_COLOR";
 
     public JLaTeXMathElement(FONode parent) {
@@ -93,7 +92,9 @@ public class JLaTeXMathElement extends JLaTeXMathObj {
         while (tok.hasMoreTokens()) {
             int i = 0;
             String s = tok.nextToken();
-            for (; i < s.length() && !Character.isLetter(s.charAt(i)); i++);
+            while (i < s.length() && !Character.isLetter(s.charAt(i))) {
+                i++;
+            }
             double w = 0;
             try {
                 w = Double.parseDouble(s.substring(0, i));

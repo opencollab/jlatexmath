@@ -49,12 +49,12 @@ public class ImageLoaderFactoryJLaTeXMath extends AbstractImageLoaderFactory {
 
     /** {@inheritDoc} */
     public String[] getSupportedMIMETypes() {
-        return ImageLoaderFactoryJLaTeXMath.MIMES.clone();
+        return MIMES.clone();
     }
 
     /** {@inheritDoc} */
     public ImageFlavor[] getSupportedFlavors(final String mime) {
-        return ImageLoaderFactoryJLaTeXMath.FLAVORS.clone();
+        return FLAVORS.clone();
     }
 
     /** {@inheritDoc} */

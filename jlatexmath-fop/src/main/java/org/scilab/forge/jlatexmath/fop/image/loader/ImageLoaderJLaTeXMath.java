@@ -48,7 +48,7 @@ public class ImageLoaderJLaTeXMath extends AbstractImageLoader {
      * Main constructor.
      */
     public ImageLoaderJLaTeXMath(final ImageFlavor target) {
-        if (!(ImageJLaTeXMath.FLAVOR.equals(target))) {
+        if (!ImageJLaTeXMath.FLAVOR.equals(target)) {
             throw new IllegalArgumentException("Unsupported target ImageFlavor: " + target);
         }
         this.targetFlavor = target;
