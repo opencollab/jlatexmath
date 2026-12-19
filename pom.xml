@@ -55,6 +55,7 @@
         <junit.version>4.13.2</junit.version>
         <jar.plugin.version>3.5.1</jar.plugin.version>
         <build.helper.plugin.version>3.9.0</build.helper.plugin.version>
+        <pmd.plugin.version>3.28.0</pmd.plugin.version>
         <!-- nexus staging version should match the one used in sonatype-parent -->
         <nexus.staging.plugin.version>1.7.0</nexus.staging.plugin.version>
         <scm.url>scm:git:https://github.com/opencollab/jlatexmath.git</scm.url>
@@ -109,6 +110,19 @@
                         </goals>
                     </execution>
                 </executions>
+            </plugin>
+            <plugin>
+                <!-- Static analysis: mvn compile pmd:check -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-pmd-plugin</artifactId>
+                <version>${pmd.plugin.version}</version>
+                <configuration>
+                    <rulesets>
+                        <ruleset>${maven.multiModuleProjectDirectory}/pmd-ruleset.xml</ruleset>
+                    </rulesets>
+                    <printFailingErrors>true</printFailingErrors>
+                    <linkXRef>false</linkXRef>
+                </configuration>
             </plugin>
         </plugins>
     </build>

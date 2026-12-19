@@ -158,8 +158,10 @@ public class PredefMacros {
     }
 
     public static final Atom hvspace_macro(final TeXParser tp, final String[] args) throws ParseException {
-        int i;
-        for (i = 0; i < args[1].length() && !Character.isLetter(args[1].charAt(i)); i++);
+        int i = 0;
+        while (i < args[1].length() && !Character.isLetter(args[1].charAt(i))) {
+            i++;
+        }
         float f = 0;
         try {
             f = Float.parseFloat(args[1].substring(0, i));
@@ -948,7 +950,7 @@ public class PredefMacros {
         }
 
         if (args[3] == null)
-            nbArgs = new Integer(0);
+            nbArgs = 0;
         else
             nbArgs = Integer.parseInt(args[3]);
 
@@ -972,7 +974,7 @@ public class PredefMacros {
         }
 
         if (args[3] == null)
-            nbArgs = new Integer(0);
+            nbArgs = 0;
         else
             nbArgs = Integer.parseInt(args[3]);
 
@@ -1835,8 +1837,10 @@ public class PredefMacros {
         int pos;
         while ((pos = str.indexOf("$")) != -1) {
             if (pos < str.length() - 1) {
-                start = pos;
-                while (++start < str.length() && Character.isLetter(str.charAt(start)));
+                start = pos + 1;
+                while (start < str.length() && Character.isLetter(str.charAt(start))) {
+                    start++;
+                }
                 String key = str.substring(pos + 1, start);
                 String value = map.get(key);
                 if (value != null) {

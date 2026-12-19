@@ -25,6 +25,6 @@ package org.scilab.forge.jlatexmath.dynamic;
 
 public interface ExternalConverter {
 
-    public String getLaTeXString(String externalCode);
+    String getLaTeXString(String externalCode);
 
 }

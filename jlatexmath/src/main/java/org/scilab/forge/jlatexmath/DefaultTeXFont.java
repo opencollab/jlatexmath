@@ -177,16 +177,16 @@ public class DefaultTeXFont implements TeXFont {
         String map = "fonts/" + name + "/mappings_" + name+ ".xml";
 
         try {
-            DefaultTeXFont.addAlphabet(alphabet, TeXFormula.class.getResourceAsStream(lg), lg, TeXFormula.class.getResourceAsStream(sym), sym, TeXFormula.class.getResourceAsStream(map), map);
-        } catch (FontAlreadyLoadedException e) { }
+            addAlphabet(alphabet, TeXFormula.class.getResourceAsStream(lg), lg, TeXFormula.class.getResourceAsStream(sym), sym, TeXFormula.class.getResourceAsStream(map), map);
+        } catch (FontAlreadyLoadedException ignored) { }
     }
 
     public static void addAlphabet(AlphabetRegistration reg) {
         try {
             if (reg != null) {
-                DefaultTeXFont.addAlphabet(reg.getPackage(), reg.getUnicodeBlock(), reg.getTeXFontFileName());
+                addAlphabet(reg.getPackage(), reg.getUnicodeBlock(), reg.getTeXFontFileName());
             }
-        } catch (FontAlreadyLoadedException e) {
+        } catch (FontAlreadyLoadedException ignored) {
         } catch (AlphabetRegistrationException e) {
             System.err.println(e.toString());
         }

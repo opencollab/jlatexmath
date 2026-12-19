@@ -160,7 +160,7 @@ public class SymbolAtom extends CharSymbol {
         if (env.getSmallCap() && unicode != 0 && Character.isLowerCase(unicode)) {
             try {
                 cb = new ScaleBox(new CharBox(tf.getChar(TeXFormula.symbolTextMappings[Character.toUpperCase(unicode)], style)), 0.8, 0.8);
-            } catch (SymbolMappingNotFoundException e) { }
+            } catch (SymbolMappingNotFoundException ignored) { }
         }
 
         if (type == TeXConstants.TYPE_BIG_OPERATOR) {

@@ -85,10 +85,8 @@ public class CharAtom extends CharSymbol {
      */
     private Char getChar(TeXFont tf, int style, boolean smallCap) {
         char chr = c;
-        if (smallCap) {
-            if (Character.isLowerCase(c)) {
-                chr = Character.toUpperCase(c);
-            }
+        if (smallCap && Character.isLowerCase(c)) {
+            chr = Character.toUpperCase(c);
         }
         if (textStyle == null) {
             return tf.getDefaultChar(chr, style);

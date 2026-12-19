@@ -44,7 +44,7 @@ class PredefMacroInfo extends MacroInfo {
         return invokeID(id, tp, args);
     }
 
-    private static final Object invokeID(final int id, final TeXParser tp, final String[] args) throws ParseException {
+    private static Object invokeID(final int id, final TeXParser tp, final String[] args) throws ParseException {
         try {
             switch (id) {
             case 0:

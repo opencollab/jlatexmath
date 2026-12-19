@@ -14,6 +14,31 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  pmd:
+    name: PMD static analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Run PMD
+        run: mvn --batch-mode --no-transfer-progress compile pmd:check
+
+      - name: Upload PMD reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pmd-reports
+          path: '**/target/pmd.xml'
+          if-no-files-found: ignore
+
   build:
     name: Build & test (JDK ${{ matrix.java }})
     runs-on: ubuntu-latest

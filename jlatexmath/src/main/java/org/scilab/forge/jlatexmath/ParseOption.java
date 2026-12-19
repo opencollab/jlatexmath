@@ -32,7 +32,7 @@ import java.util.StringTokenizer;
  */
 public final class ParseOption {
 
-    public final static Map<String, String> parseMap(String options) {
+    public static Map<String, String> parseMap(String options) {
         Map<String, String> map = new HashMap<String, String>();
         if (options == null || options.length() == 0) {
             return map;

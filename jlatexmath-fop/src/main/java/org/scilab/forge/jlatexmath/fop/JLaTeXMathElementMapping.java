@@ -44,14 +44,14 @@ public class JLaTeXMathElementMapping extends ElementMapping {
     }
 
     public DOMImplementation getDOMImplementation() {
-        return ElementMapping.getDefaultDOMImplementation();
+        return getDefaultDOMImplementation();
     }
 
     protected void initialize() {
         if (this.foObjs == null) {
             this.foObjs = new HashMap();
             this.foObjs.put("latex", new JLMEMaker());
-            this.foObjs.put(ElementMapping.DEFAULT, new JLMMaker());
+            this.foObjs.put(DEFAULT, new JLMMaker());
         }
     }
 

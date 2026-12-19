@@ -118,7 +118,7 @@ public class TeXFormula {
         try {
             DefaultTeXFont.registerAlphabet((AlphabetRegistration) Class.forName("org.scilab.forge.jlatexmath.cyrillic.CyrillicRegistration").newInstance());
             DefaultTeXFont.registerAlphabet((AlphabetRegistration) Class.forName("org.scilab.forge.jlatexmath.greek.GreekRegistration").newInstance());
-        } catch (Exception e) { }
+        } catch (Exception ignored) { }
 
         //setDefaultDPI();
     }
@@ -285,7 +285,7 @@ public class TeXFormula {
         if (isPartial) {
             try {
                 parser.parse();
-            } catch (Exception e) { }
+            } catch (Exception ignored) { }
         } else {
             parser.parse();
         }
