@@ -37,6 +37,9 @@ public class CharBox extends Box {
     private final float size;
     private float italic;
 
+    private static final char SOFT_HYPHEN = '\u00AD';
+    private static final char SOFT_HYPHEN_ALIAS = '\uE0AD';
+
     private final char[] arr = new char[1];
 
     /**
@@ -75,6 +78,13 @@ public class CharBox extends Box {
         }
 
         arr[0] = cf.c;
+        if (arr[0] == SOFT_HYPHEN && font.canDisplay(SOFT_HYPHEN_ALIAS)) {
+            // Since JDK 25 (JDK-8208377), AWT draws default-ignorable code
+            // points such as U+00AD as an invisible glyph. Slot 173 holds
+            // real glyphs (\Omega, \otimes, ...) in the jlm fonts, which
+            // also map them to a private use code point.
+            arr[0] = SOFT_HYPHEN_ALIAS;
+        }
         g2.drawChars(arr, 0, 1, 0, 0);
         g2.setTransform(at);
     }
