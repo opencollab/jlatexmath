@@ -1,9 +1,18 @@
-jlatexmath (1.1, unreleased)
+jlatexmath (1.1)
 	* Relicense JLaTeXMath under a dual license: GPL-2.0-or-later with the
 	  Classpath exception OR MIT (see LICENSE, LICENSE-MIT and issue #112).
 	  The bundled fonts keep their own licenses.
 
+	* Fix \Omega, \varOmega, \otimes, \nleqslant, \rightleftharpoons (and
+	  the other glyphs at slot 173) being invisible on JDK 25 and later (#111).
+
 	* Reject negative arguments in \longdiv, which made it loop forever (#66).
+
+	* Load \includegraphics images with ImageIO so it works headless.
+
+	* Target Java 8; the project builds and is tested with JDK 8 to 25.
+
+	* jlatexmath-fop: update Apache FOP from 1.0 to 2.12.
 
 	* Fix javadoc so that project builds with Java 11 and 12
 
