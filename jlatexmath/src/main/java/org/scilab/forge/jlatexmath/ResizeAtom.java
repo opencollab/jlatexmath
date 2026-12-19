@@ -66,8 +66,8 @@ public class ResizeAtom extends Atom {
         if (wunit == -1 && hunit == -1) {
             return bbox;
         } else {
-            double xscl = 1;
-            double yscl = 1;
+            double xscl;
+            double yscl;
             if (wunit != -1 && hunit != -1) {
                 xscl = w * SpaceAtom.getFactor(wunit, env) / bbox.width;
                 yscl = h * SpaceAtom.getFactor(hunit, env) / bbox.height;

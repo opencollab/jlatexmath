@@ -7,11 +7,21 @@
     <description>
         PMD rules for JLaTeXMath: the maven-pmd-plugin default ruleset,
         without UselessParentheses (parentheses around ternaries and
-        sub-expressions are kept for readability).
+        sub-expressions are kept for readability), plus a few error-prone
+        rules that catch real bugs.
         Run with: mvn pmd:check
     </description>
 
     <rule ref="rulesets/java/maven-pmd-plugin-default.xml">
         <exclude name="UselessParentheses"/>
     </rule>
+
+    <!-- Likely bugs, beyond the default ruleset. -->
+    <rule ref="category/java/errorprone.xml/CloseResource"/>
+    <rule ref="category/java/errorprone.xml/CompareObjectsWithEquals"/>
+    <rule ref="category/java/errorprone.xml/DoNotThrowExceptionInFinally"/>
+    <rule ref="category/java/errorprone.xml/ImplicitSwitchFallThrough"/>
+    <rule ref="category/java/errorprone.xml/UseLocaleWithCaseConversions"/>
+    <rule ref="category/java/bestpractices.xml/PreserveStackTrace"/>
+    <rule ref="category/java/bestpractices.xml/UnusedAssignment"/>
 </ruleset>

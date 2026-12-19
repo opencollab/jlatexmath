@@ -35,7 +35,6 @@ import java.awt.Toolkit;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
@@ -124,13 +123,11 @@ public class TeXFormula {
     }
 
     public static void addSymbolMappings(String file) throws ResourceParseException {
-        FileInputStream in;
-        try {
-            in = new FileInputStream(file);
-        } catch (FileNotFoundException e) {
+        try (FileInputStream in = new FileInputStream(file)) {
+            addSymbolMappings(in, file);
+        } catch (IOException e) {
             throw new ResourceParseException(file, e);
         }
-        addSymbolMappings(in, file);
     }
 
     public static void addSymbolMappings(InputStream in, String name) throws ResourceParseException {
@@ -816,11 +813,9 @@ public class TeXFormula {
 
         icon.setForeground(fg);
         icon.paintIcon(null, g2, 0, 0);
-        try {
-            FileImageOutputStream imout = new FileImageOutputStream(new File(out));
+        try (FileImageOutputStream imout = new FileImageOutputStream(new File(out))) {
             ImageIO.write(image, format, imout);
             imout.flush();
-            imout.close();
         } catch (IOException ex) {
             System.err.println("I/O error : Cannot generate " + out);
         }

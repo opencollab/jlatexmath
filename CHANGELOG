@@ -1,3 +1,19 @@
+jlatexmath (1.1.1)
+	* Fix parsing under locales such as Turkish, where "I" lowercases to a
+	  dotless "ı": upper-case units (\hspace{1IN}), colour names
+	  (\textcolor{WHITE}{x}) and \roman now work whatever the default
+	  locale (#141).
+
+	* Close the file streams opened by addTeXFontDescription(String),
+	  addSymbolAtom(String), addSymbolMappings(String) and createImage
+	  (#141).
+
+	* Keep the original error as the cause of ParseException,
+	  ResourceParseException and AlphabetRegistrationException, so its stack
+	  trace is no longer lost (#142).
+
+	* Run PMD static analysis in CI and fix its findings (#140).
+
 jlatexmath (1.1)
 	* Relicense JLaTeXMath under a dual license: GPL-2.0-or-later with the
 	  Classpath exception OR MIT (see LICENSE, LICENSE-MIT and issue #112).

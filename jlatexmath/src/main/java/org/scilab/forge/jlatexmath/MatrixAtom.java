@@ -418,7 +418,7 @@ public class MatrixAtom extends Atom {
         VerticalBox vb = new VerticalBox();
         Box Vsep = vsep_in.createBox(env);
         vb.add(vsep_ext_top.createBox(env));
-        float totalHeight = 0;
+        float totalHeight;
 
         for (int i = 0; i < row; i++) {
             HorizontalBox hb = new HorizontalBox();

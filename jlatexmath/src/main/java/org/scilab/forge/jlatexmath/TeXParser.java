@@ -643,6 +643,7 @@ public class TeXParser {
                 case '\n' :
                     line++;
                     col = pos;
+                    // fall through
                 case '\t' :
                 case '\r' :
                     pos++;

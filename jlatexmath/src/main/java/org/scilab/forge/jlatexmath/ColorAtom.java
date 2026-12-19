@@ -26,6 +26,7 @@ package org.scilab.forge.jlatexmath;
 
 import java.awt.Color;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.StringTokenizer;
 
@@ -154,7 +155,7 @@ public class ColorAtom extends Atom implements Row {
                     }
                 }
 
-                Color c = Colors.get(s.toLowerCase());
+                Color c = Colors.get(s.toLowerCase(Locale.ROOT));
                 if (c != null) {
                     return c;
                 } else {
