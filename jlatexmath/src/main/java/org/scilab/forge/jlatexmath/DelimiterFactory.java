@@ -59,7 +59,7 @@ public class DelimiterFactory {
      * @param env the TeXEnvironment in which to create the delimiter box
      * @param minHeight the minimum required total height of the box (height + depth).
      * @return the box representing the delimiter variant that fits best according to
-     * 			the required minimum size.
+     *          the required minimum size.
      */
     public static Box create(String symbol, TeXEnvironment env, float minHeight) {
         TeXFont tf = env.getTeXFont();

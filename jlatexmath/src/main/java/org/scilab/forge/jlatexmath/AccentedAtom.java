@@ -88,7 +88,7 @@ public class AccentedAtom extends Atom {
      * @param base base atom
      * @param acc TeXFormula representing an accent (SymbolAtom)
      * @throws InvalidTeXFormulaException if the given TeXFormula does not represent a
-     * 			single SymbolAtom (type "TeXConstants.TYPE_ACCENT")
+     *          single SymbolAtom (type "TeXConstants.TYPE_ACCENT")
      * @throws InvalidSymbolTypeException if the symbol is not defined as an accent ('acc')
      */
     public AccentedAtom(Atom base, TeXFormula acc)

@@ -60,7 +60,7 @@ public class Dummy {
 
     /**
      * Returns the type of the atom
-     * 
+     *
      * @return the type of the atom
      */
     public int getType() {
