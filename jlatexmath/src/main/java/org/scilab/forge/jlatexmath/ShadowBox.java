@@ -63,17 +63,17 @@ public class ShadowBox extends FramedBox {
 /*
 
     public void draw(Graphics2D g2, float x, float y) {
-	float th = thickness / 2;
-	float sh = shadowRule / 2;
-	box.draw(g2, x + space + thickness, y);
-	Stroke st = g2.getStroke();
-	g2.setStroke(new BasicStroke(shadowRule, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER));
-	g2.draw(new Line2D.Float(x + shadowRule, y + depth - sh, x + width, y +  depth - sh));
-	g2.draw(new Line2D.Float(x + width - sh, y - height + shadowRule, x + width - sh, y + depth - shadowRule));
-	g2.setStroke(new BasicStroke(thickness, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER));
-	g2.draw(new Rectangle2D.Float(x + th, y - height + th, width - shadowRule - thickness, height + depth - shadowRule - thickness));
-	//drawDebug(g2, x, y);
-	g2.setStroke(st);
+    float th = thickness / 2;
+    float sh = shadowRule / 2;
+    box.draw(g2, x + space + thickness, y);
+    Stroke st = g2.getStroke();
+    g2.setStroke(new BasicStroke(shadowRule, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER));
+    g2.draw(new Line2D.Float(x + shadowRule, y + depth - sh, x + width, y +  depth - sh));
+    g2.draw(new Line2D.Float(x + width - sh, y - height + shadowRule, x + width - sh, y + depth - shadowRule));
+    g2.setStroke(new BasicStroke(thickness, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER));
+    g2.draw(new Rectangle2D.Float(x + th, y - height + th, width - shadowRule - thickness, height + depth - shadowRule - thickness));
+    //drawDebug(g2, x, y);
+    g2.setStroke(st);
     }
 
 */

@@ -14,6 +14,28 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  format:
+    name: Code style (astyle)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install astyle
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q astyle
+          astyle --version
+
+      - name: Check formatting
+        run: |
+          find . -name '*.java' -not -path '*/target/*' -exec astyle --options=.astylerc {} +
+          if ! git diff --exit-code; then
+            echo "::error::Java code is not formatted. Run: find . -name '*.java' -not -path '*/target/*' -exec astyle --options=.astylerc {} +"
+            exit 1
+          fi
+
   pmd:
     name: PMD static analysis
     runs-on: ubuntu-latest

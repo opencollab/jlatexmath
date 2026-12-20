@@ -59,8 +59,8 @@ public class Convert {
             addFonts(new File(dir), cfg);
         }
         cfg.append("</fonts></cfg>");
-        trans.configure(new DefaultConfigurationBuilder().build(
-                new ByteArrayInputStream(cfg.toString().getBytes("UTF-8"))));
+        byte[] xml = cfg.toString().getBytes("UTF-8");
+        trans.configure(new DefaultConfigurationBuilder().build(new ByteArrayInputStream(xml)));
     }
 
     private static void addFonts(File dir, StringBuilder cfg) {
@@ -75,11 +75,11 @@ public class Convert {
             } else if (name.endsWith(".ttf")) {
                 // The font family name is the file name, e.g. jlm_cmr10
                 String family = name.substring(0, name.length() - 4);
-                cfg.append("<font kerning=\"yes\" embed-url=\"")
-                   .append(f.getAbsoluteFile().toURI())
-                   .append("\"><font-triplet name=\"")
-                   .append(family)
-                   .append("\" style=\"normal\" weight=\"normal\"/></font>");
+                cfg.append("<font kerning=\"yes\" embed-url=\"");
+                cfg.append(f.getAbsoluteFile().toURI());
+                cfg.append("\"><font-triplet name=\"");
+                cfg.append(family);
+                cfg.append("\" style=\"normal\" weight=\"normal\"/></font>");
             }
         }
     }

@@ -67,7 +67,7 @@ public interface TeXFont {
      * @param style the style in which the atom should be drawn
      * @return the Char-object specifying the given character in the given text style
      * @throws TextStyleMappingNotFoundException if there's no text style defined with
-     * 		the given name
+     *      the given name
      */
     Char getChar(char c, String textStyle, int style)
     throws TextStyleMappingNotFoundException;
@@ -89,7 +89,7 @@ public interface TeXFont {
      * @param style the style in which the atom should be drawn
      * @return a Char-object for this symbol with metric information
      * @throws SymbolMappingNotFoundException if there's no symbol defined with the given
-     * 			name
+     *          name
      */
     Char getChar(String name, int style)
     throws SymbolMappingNotFoundException;
@@ -231,7 +231,7 @@ public interface TeXFont {
      *
      * @param c a character
      * @return true if the given character contains extension information to buid
-     * 			an arbitrary large version of this character.
+     *          an arbitrary large version of this character.
      */
     boolean isExtensionChar(Char c);
 

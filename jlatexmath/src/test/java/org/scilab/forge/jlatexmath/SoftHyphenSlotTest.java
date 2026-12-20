@@ -40,9 +40,11 @@ public class SoftHyphenSlotTest {
 
     @Test
     public void testSlot173SymbolsArePainted() {
-        String[] symbols = {"\\Omega", "\\varOmega", "\\otimes", "\\nleqslant",
-                            "\\rightleftharpoons", "\\mathbf{\\Omega}", "\\mathrm{\\Omega}",
-                            "\\mathsf{\\Omega}", "\\mathtt{\\Omega}", "\\boldsymbol{\\Omega}"};
+        String[] symbols = {
+            "\\Omega", "\\varOmega", "\\otimes", "\\nleqslant",
+            "\\rightleftharpoons", "\\mathbf{\\Omega}", "\\mathrm{\\Omega}",
+            "\\mathsf{\\Omega}", "\\mathtt{\\Omega}", "\\boldsymbol{\\Omega}",
+        };
         for (String s : symbols) {
             assertTrue(s + " is not painted", paintedPixels(s) > 0);
         }
