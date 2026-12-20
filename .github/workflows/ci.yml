@@ -17,19 +17,22 @@ jobs:
   format:
     name: Code style (astyle)
     runs-on: ubuntu-latest
+    # Debian trixie ships astyle 3.1; other versions format continuation lines differently.
+    container: debian:trixie
     steps:
+      - name: Install astyle
+        run: |
+          apt-get update -q
+          apt-get install -y -q --no-install-recommends astyle git ca-certificates
+          astyle --version
+
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Install astyle
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q astyle
-          astyle --version
-
       - name: Check formatting
         run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           find . -name '*.java' -not -path '*/target/*' -exec astyle --options=.astylerc {} +
           if ! git diff --exit-code; then
             echo "::error::Java code is not formatted. Run: find . -name '*.java' -not -path '*/target/*' -exec astyle --options=.astylerc {} +"
